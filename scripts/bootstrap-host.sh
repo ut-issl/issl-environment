@@ -95,8 +95,8 @@ ensure_nix() {
     return
   fi
 
-  if [[ -f /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh ||
-    -f "${HOME}/.nix-profile/etc/profile.d/nix.sh" ]]; then
+  if [[ -f /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+    || -f "${HOME}/.nix-profile/etc/profile.d/nix.sh" ]]; then
     source_nix
     return
   fi
