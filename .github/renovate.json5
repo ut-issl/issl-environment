@@ -258,15 +258,12 @@
       enabled: false,
     },
     {
-      description: 'Name the NixOS release update after the release, and note how its flake.lock is brought up to date',
+      description: 'Name the NixOS release update after the release',
       matchDepNames: [
         'NixOS/nixpkgs',
       ],
       commitMessageTopic: 'NixOS release',
       commitMessageExtra: 'to {{{newValue}}}',
-      prBodyNotes: [
-        'This update leaves `flake.lock` unchanged. After merging, the next lock file maintenance brings it up to date, or commit the result of `nix flake lock` to bring it up to date in this pull request.',
-      ],
     },
     {
       matchFileNames: [
