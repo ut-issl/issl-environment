@@ -10,5 +10,9 @@ This guide covers the main developer-facing documentation for this repository.
 - [Contribution Guidelines](93-contribution-guidelines.md)
   - Local hook setup
   - Commit and pull request conventions
-  - Version bump labels
+
+## For Maintainers
+
+- [Maintenance](99-maintenance.md)
+  - Releases and version bump labels
   - NixOS release updates

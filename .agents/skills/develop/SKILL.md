@@ -187,6 +187,5 @@ Summarize what was changed, what was validated, and what was skipped.
 If the change affects contributor workflow or user-visible setup behavior,
 update the relevant documentation under `docs/` as part of this task (see § "Documentation Updates").
 
-If the user later asks for a commit or PR, follow the Conventional Commits format described in `docs/93-contribution-guidelines.md`,
-and suggest an appropriate version bump label (`update::major`, `update::minor`, or `update::patch`) for the pull request.
+If the user later asks for a commit or PR, follow the Conventional Commits format described in `docs/93-contribution-guidelines.md`.
 Leave all changes uncommitted until then.
