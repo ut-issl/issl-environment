@@ -91,6 +91,20 @@
     },
     {
       customType: 'regex',
+      description: 'Track the NixOS release that flake.nix takes Nixpkgs and Home Manager from, by the release tags of Nixpkgs',
+      managerFilePatterns: [
+        '/^flake\\.nix$/',
+      ],
+      matchStrings: [
+        'github:NixOS/nixpkgs/nixos-(?<currentValue>\\d+\\.\\d+)"',
+        'github:nix-community/home-manager/release-(?<currentValue>\\d+\\.\\d+)"',
+      ],
+      depNameTemplate: 'NixOS/nixpkgs',
+      datasourceTemplate: 'github-tags',
+      versioningTemplate: 'regex:^(?<major>\\d+)\\.(?<minor>\\d+)$',
+    },
+    {
+      customType: 'regex',
       managerFilePatterns: [
         '/^\\.github/workflows/test\\.ya?ml$/',
       ],
@@ -232,6 +246,27 @@
         'lockFileMaintenance',
       ],
       prPriority: 1,
+    },
+    {
+      description: 'Leave the Nixpkgs release to the NixOS release tracking, as the nix manager follows the release branches, which open at the beta, and cannot move Home Manager along',
+      matchManagers: [
+        'nix',
+      ],
+      matchDepNames: [
+        'nixpkgs',
+      ],
+      enabled: false,
+    },
+    {
+      description: 'Name the NixOS release update after the release, and note how its flake.lock is brought up to date',
+      matchDepNames: [
+        'NixOS/nixpkgs',
+      ],
+      commitMessageTopic: 'NixOS release',
+      commitMessageExtra: 'to {{{newValue}}}',
+      prBodyNotes: [
+        'This update leaves `flake.lock` unchanged. After merging, the next lock file maintenance brings it up to date, or commit the result of `nix flake lock` to bring it up to date in this pull request.',
+      ],
     },
     {
       matchFileNames: [
