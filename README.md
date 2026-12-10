@@ -42,7 +42,7 @@ See [Developer Guide](docs/90-developer-guide.md).
 This repository ships skills for coding agents:
 
 - [`develop`](docs/92-updating-or-adding-a-module.md#agent-skill) assists development.
-- [`nixos-release-update`](docs/93-contribution-guidelines.md#nixos-release-updates) guides NixOS release updates.
+- [`nixos-release-update`](docs/99-maintenance.md#nixos-release-updates) guides NixOS release updates.
 
 ## License
 
