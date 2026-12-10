@@ -77,6 +77,19 @@
       extractVersionTemplate: '^lychee-(?<version>v\\d+\\.\\d+\\.\\d+)$',
     },
     {
+      customType: 'regex',
+      managerFilePatterns: [
+        '/^flake\\.nix$/',
+      ],
+      matchStrings: [
+        'github:NixOS/nixpkgs/nixos-(?<currentValue>\\d+\\.\\d+)"',
+        'github:nix-community/home-manager/release-(?<currentValue>\\d+\\.\\d+)"',
+      ],
+      depNameTemplate: 'NixOS/nixpkgs',
+      datasourceTemplate: 'github-tags',
+      versioningTemplate: 'regex:^(?<major>\\d+)\\.(?<minor>\\d+)$',
+    },
+    {
       customType: 'jsonata',
       description: 'Track the release of each package under pkgs/, which its source.json names by the GitHub repository and the version without the leading v',
       managerFilePatterns: [
@@ -88,20 +101,6 @@
       ],
       datasourceTemplate: 'github-releases',
       extractVersionTemplate: '^v(?<version>.+)$',
-    },
-    {
-      customType: 'regex',
-      description: 'Track the NixOS release that flake.nix takes Nixpkgs and Home Manager from, by the release tags of Nixpkgs',
-      managerFilePatterns: [
-        '/^flake\\.nix$/',
-      ],
-      matchStrings: [
-        'github:NixOS/nixpkgs/nixos-(?<currentValue>\\d+\\.\\d+)"',
-        'github:nix-community/home-manager/release-(?<currentValue>\\d+\\.\\d+)"',
-      ],
-      depNameTemplate: 'NixOS/nixpkgs',
-      datasourceTemplate: 'github-tags',
-      versioningTemplate: 'regex:^(?<major>\\d+)\\.(?<minor>\\d+)$',
     },
     {
       customType: 'regex',
@@ -231,6 +230,15 @@
   },
   packageRules: [
     {
+      matchManagers: [
+        'nix',
+      ],
+      matchDepNames: [
+        'nixpkgs',
+      ],
+      enabled: false,
+    },
+    {
       description: 'Follow full semver release tags of GitHub Actions references, as a moving major tag such as v7 can be picked ahead of its release while minimumReleaseAge holds the release back, leaving a pin comment like # v7',
       matchManagers: [
         'github-actions',
@@ -248,17 +256,6 @@
       prPriority: 1,
     },
     {
-      description: 'Leave the Nixpkgs release to the NixOS release tracking, as the nix manager follows the release branches, which open at the beta, and cannot move Home Manager along',
-      matchManagers: [
-        'nix',
-      ],
-      matchDepNames: [
-        'nixpkgs',
-      ],
-      enabled: false,
-    },
-    {
-      description: 'Name the NixOS release update after the release',
       matchDepNames: [
         'NixOS/nixpkgs',
       ],
