@@ -248,9 +248,28 @@ jobs:
           BASE_COMMIT: ${{ steps.baseline.outputs.base-commit }}
           HEAD_COMMIT: ${{ steps.baseline.outputs.head-commit }}
         run: |
-          other_commits="$(git log --format='%an%x09%h %s' "${BASE_COMMIT}..${HEAD_COMMIT}" \
-            -- flake.nix flake.lock home-modules pkgs scripts \
-            | awk -F '\t' '$1 != "renovate[bot]" { print $2 }')"
+          commits="$(git log --format='%H' "${BASE_COMMIT}..${HEAD_COMMIT}" \
+            -- flake.nix flake.lock home-modules pkgs scripts)"
+          other_commits=''
+          while IFS= read -r commit; do
+            if [[ -z ${commit} ]]; then
+              continue
+            fi
+            author="$(git show --no-patch --format='%an' "${commit}")"
+            if [[ ${author} == 'renovate[bot]' ]]; then
+              diff_status=0
+              git diff-tree --no-commit-id --quiet -r "${commit}" -- flake.nix home-modules scripts || diff_status=$?
+              if [[ ${diff_status} -gt 1 ]]; then
+                echo "::error title=classify::Failed to list the files that ${commit} changes."
+                exit 1
+              fi
+              if [[ ${diff_status} -eq 0 ]]; then
+                continue
+              fi
+            fi
+            summary="$(git show --no-patch --format='%h %s' "${commit}")"
+            other_commits+="${other_commits:+$'\n'}${summary}"
+          done <<< "${commits}"
           if [[ -z ${other_commits} ]]; then
             echo 'other-changes=false' >> "${GITHUB_OUTPUT}"
             exit 0
