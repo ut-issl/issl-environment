@@ -11,3 +11,4 @@ This guide covers the main developer-facing documentation for this repository.
   - Local hook setup
   - Commit and pull request conventions
   - Version bump labels
+  - NixOS release updates
