@@ -233,7 +233,7 @@ jobs:
       common-repository: ${{ github.repository }}
       common-ref: ${{ github.sha }}
       user-repository: ut-issl/personal-nix-config-template
-      user-ref: 'ab8f84bbe5c30f95c736652177841bf686d9309e' # main
+      user-ref: '7cd03f5150cfc907b665273a4b44ae879e2f2457' # main
       override-issl-input: true
 
   check-test-results:
