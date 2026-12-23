@@ -18,8 +18,13 @@ test_gxx_installation() {
 }
 
 test_multilib_support() {
-  gcc -print-multi-lib | grep -Eq '(^|;)32'
-  g++ -print-multi-lib | grep -Eq '(^|;)32'
+  local gcc_multilibs
+  local gxx_multilibs
+
+  gcc_multilibs="$(gcc -print-multi-lib)"
+  grep -Eq '(^|;)32' <<< "${gcc_multilibs}"
+  gxx_multilibs="$(g++ -print-multi-lib)"
+  grep -Eq '(^|;)32' <<< "${gxx_multilibs}"
 }
 
 test_make_installation() {

@@ -289,7 +289,7 @@ has_github_ssh_auth() {
   ssh_status="${ssh_status:-0}"
 
   if [[ ${ssh_status} -eq 1 ]] \
-    && printf '%s\n' "${ssh_output}" | grep -Fq 'successfully authenticated'; then
+    && grep -Fq 'successfully authenticated' <<< "${ssh_output}"; then
     return 0
   fi
 
