@@ -427,7 +427,10 @@ resolve_git_bin() {
 }
 
 ensure_git_include() {
-  if ! "${git_bin}" config --global --get-all include.path | grep -Fxq "${shared_git_config_path}"; then
+  local include_paths
+
+  if ! include_paths="$("${git_bin}" config --global --get-all include.path)" \
+    || ! grep -Fxq "${shared_git_config_path}" <<< "${include_paths}"; then
     "${git_bin}" config --global --add include.path "${shared_git_config_path}"
   fi
 }

@@ -55,7 +55,10 @@ test_dist_installation() {
 }
 
 test_default_toolchain_stable() {
-  rustup show active-toolchain | grep -Eq '^stable(-|$)'
+  local active_toolchain
+
+  active_toolchain="$(rustup show active-toolchain)"
+  grep -Eq '^stable(-|$)' <<< "${active_toolchain}"
 }
 
 test_shared_rust_config_file() {
