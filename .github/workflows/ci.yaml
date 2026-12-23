@@ -118,7 +118,7 @@ jobs:
       - name: Lint GitHub Actions
         env:
           ACTIONLINT_VERSION: '1.7.12'
-          SHELLCHECK_PY_VERSION: '0.11.0.1'
+          SHELLCHECK_PY_VERSION: '0.12.0.1'
           SHELLCHECK_OPTS: --enable=require-double-brackets
         run: |
           go install "github.com/rhysd/actionlint/cmd/actionlint@v${ACTIONLINT_VERSION}"
@@ -665,7 +665,7 @@ jobs:
 
       - name: Lint shell scripts
         env:
-          SHELLCHECK_PY_VERSION: '0.11.0.1'
+          SHELLCHECK_PY_VERSION: '0.12.0.1'
         run: |
           echo '::add-matcher::.github/problem-matchers/shellcheck.json'
           git ls-files -z '*.sh' '*.bash' \
