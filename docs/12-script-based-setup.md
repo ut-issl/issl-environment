@@ -57,6 +57,16 @@ bash <(curl -fsSL https://github.com/ut-issl/issl-environment/releases/latest/do
 
 After setup, open a new shell.
 
+### Updating or Repairing the Setup
+
+Run the latest `setup.sh` again to update to the latest release, or to repair a setup that failed partway.
+It updates the existing clone and applies the configuration again.
+To stay on a specific release, set `REPO_REF` to its tag.
+If you set variables such as `INSTALL_DIR`, `REPO_URL`, or `REPO_REF` for the first run, set them again.
+
+Setup stops without changing the clone if it has uncommitted changes or local commits,
+or if it was cloned from another URL.
+
 ### Repository Overrides
 
 Set `REPO_URL` and `REPO_REF` to install from another GitHub repository or ref.

@@ -112,6 +112,10 @@ jobs:
           persist-credentials: false
           path: common
 
+      - name: Test the setup script
+        if: matrix.entry-point == 'setup'
+        run: bash ./common/tests/test-setup.sh
+
       - name: Install Nix
         if: matrix.entry-point != 'setup'
         uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
@@ -200,6 +204,45 @@ jobs:
         run: echo "${HOME_DIR}/.nix-profile/bin" >> "${GITHUB_PATH}"
 
       - name: Test the environment
+        env:
+          COMMON_DIR: ${{ github.workspace }}/common
+          HOME_DIR: ${{ steps.test-environment.outputs.home-dir }}
+          CONFIG_DIR: ${{ steps.test-environment.outputs.config-dir }}
+          STATE_DIR: ${{ steps.test-environment.outputs.state-dir }}
+          ISSL_ENABLE_ZSH: ${{ matrix.enable-zsh }}
+          EXPECTED_GIT_USER_NAME: ISSL Test User
+          EXPECTED_GIT_USER_EMAIL: issl-test@example.com
+        run: bash ./common/tests/run.sh
+
+      - name: Re-apply Home Manager configuration (setup.sh)
+        if: matrix.entry-point == 'setup'
+        env:
+          HOME_DIR: ${{ steps.test-environment.outputs.home-dir }}
+          CONFIG_DIR: ${{ steps.test-environment.outputs.config-dir }}
+          DATA_DIR: ${{ steps.test-environment.outputs.data-dir }}
+          STATE_DIR: ${{ steps.test-environment.outputs.state-dir }}
+          RUNTIME_DIR: ${{ steps.test-environment.outputs.runtime-dir }}
+          ENABLE_ZSH: ${{ matrix.enable-zsh }}
+          NIX_CONFIG: access-tokens = github.com=${{ secrets.GITHUB_TOKEN }}
+        run: |
+          env \
+            -u DBUS_SESSION_BUS_ADDRESS \
+            HOME="${HOME_DIR}" \
+            USER='issl-test' \
+            XDG_CONFIG_HOME="${CONFIG_DIR}" \
+            XDG_DATA_HOME="${DATA_DIR}" \
+            XDG_STATE_HOME="${STATE_DIR}" \
+            XDG_RUNTIME_DIR="${RUNTIME_DIR}" \
+            REPO_URL="file://${GITHUB_WORKSPACE}/common" \
+            REPO_REF='ci-setup-entry' \
+            ISSL_INSTALL_DOCKER='no' \
+            ISSL_ENABLE_ZSH="${ENABLE_ZSH}" \
+            GIT_USER_NAME='ISSL Test User' \
+            GIT_USER_EMAIL='issl-test@example.com' \
+            bash ./common/scripts/setup.sh
+
+      - name: Test the environment after the re-run
+        if: matrix.entry-point == 'setup'
         env:
           COMMON_DIR: ${{ github.workspace }}/common
           HOME_DIR: ${{ steps.test-environment.outputs.home-dir }}

@@ -211,13 +211,55 @@ ensure_repo_access() {
   fail_repo_access
 }
 
+fail_existing_install() {
+  cat >&2 << EOF
+cannot update the existing install destination: ${install_dir}
+$1
+Move or remove it and re-run setup, or set INSTALL_DIR to another location.
+EOF
+  exit 1
+}
+
 clone_repo() {
-  if [[ -e ${install_dir} ]]; then
-    echo "install destination already exists: ${install_dir}" >&2
-    exit 1
+  nix_git clone --origin=origin --branch="${repo_ref}" --single-branch "${repo_url}" "${install_dir}"
+}
+
+update_repo() {
+  local origin_url=''
+  local local_changes=''
+  local local_commits=''
+
+  if [[ ! -e "${install_dir}/.git" ]]; then
+    fail_existing_install 'It is not a Git repository.'
   fi
 
-  nix_git clone --branch="${repo_ref}" --single-branch "${repo_url}" "${install_dir}"
+  origin_url="$(nix_git -C "${install_dir}" config --get remote.origin.url || true)"
+  if [[ ${origin_url} != "${repo_url}" ]]; then
+    fail_existing_install "Its origin is not ${repo_url}."
+  fi
+
+  local_changes="$(nix_git -C "${install_dir}" status --porcelain --untracked-files=normal)"
+  if [[ -n ${local_changes} ]]; then
+    fail_existing_install 'It has uncommitted changes.'
+  fi
+
+  local_commits="$(nix_git -C "${install_dir}" rev-list --max-count=1 HEAD --not --tags --remotes --glob='refs/issl/*')"
+  if [[ -n ${local_commits} ]]; then
+    fail_existing_install 'It has local commits.'
+  fi
+
+  nix_git -C "${install_dir}" fetch "${repo_url}" "${repo_ref}"
+  nix_git -C "${install_dir}" checkout --detach --no-overwrite-ignore FETCH_HEAD
+  # Record the applied commit.
+  nix_git -C "${install_dir}" update-ref refs/issl/setup HEAD
+}
+
+clone_or_update_repo() {
+  if [[ -e ${install_dir} ]]; then
+    update_repo
+  else
+    clone_repo
+  fi
 }
 
 run_install() {
@@ -228,7 +270,7 @@ main() {
   load_bootstrap_host
   bootstrap_host
   ensure_repo_access
-  clone_repo
+  clone_or_update_repo
   run_install
 
   echo 'ISSL environment setup completed.'

@@ -70,7 +70,7 @@ This directory contains imperative shell entry points.
   - `scripts/apply.sh` sources this script and reuses that registration after the switch when Zsh is enabled.
 - `scripts/setup.sh` is the script-based setup entry point.
   - It prepares the host for setup through `scripts/bootstrap-host.sh`.
-  - It clones this repository into the install location.
+  - It clones this repository into the install location, or updates the clone that is already there.
   - It is designed for users who start from a plain Linux environment.
 - `scripts/apply.sh` applies this repository's shared configuration into the current user environment.
   - It writes include blocks or startup hooks into user-controlled files.
@@ -86,8 +86,10 @@ This directory contains shell-based validation scripts for each area of the envi
 
 - `lib.sh` provides the shared test helpers, such as assertions, test logging and failure reporting.
   Every `test-*.sh` sources it.
-- `run.sh` runs all the test scripts in order.
-- Each `test-*.sh` corresponds to the module of the same name, such as:
+- `run.sh` runs all the test scripts except `test-setup.sh` in order.
+- `test-setup.sh` checks how `scripts/setup.sh` clones or updates the repository.
+  It runs only in the script-based setup job.
+- Every other `test-*.sh` corresponds to the module of the same name, such as:
   - `test-shell.sh` checks the shared shell files and startup file integration.
   - `test-git.sh` checks Git installation and global include behavior.
   - `test-dev.sh` checks installation of the language-agnostic development tools.
