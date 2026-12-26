@@ -44,7 +44,7 @@ jobs:
 
       - name: Bump version
         id: bump-version
-        uses: conjikidow/bump-version-action@6d1c904854b8537c080371c2e28094931fd46a1b # v4.3.1
+        uses: conjikidow/bump-version-action@41978640d9e96f21c41289b50e9f481ad4e95adb # v4.3.2
         with:
           label-major: update::major
           label-minor: update::minor
