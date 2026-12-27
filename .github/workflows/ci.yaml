@@ -255,9 +255,9 @@ jobs:
           persist-credentials: false
 
       - name: Install Tombi
-        uses: tombi-toml/setup-tombi@fa2edcc851695a50452fbb7b08101df1fb0a4893 # v1.12.3
+        uses: tombi-toml/setup-tombi@3a3091358dce30045a606a22c630fa570fafe840 # v1.12.4
         with:
-          version: '1.12.3'
+          version: '1.12.4'
 
       - name: Format TOML
         run: tombi format --error-on-warnings
@@ -295,9 +295,9 @@ jobs:
           persist-credentials: false
 
       - name: Install Tombi
-        uses: tombi-toml/setup-tombi@fa2edcc851695a50452fbb7b08101df1fb0a4893 # v1.12.3
+        uses: tombi-toml/setup-tombi@3a3091358dce30045a606a22c630fa570fafe840 # v1.12.4
         with:
-          version: '1.12.3'
+          version: '1.12.4'
 
       - name: Lint TOML
         run: tombi lint --error-on-warnings --diagnostics-format=github
