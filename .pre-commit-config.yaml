@@ -34,7 +34,7 @@ repos:
         args: [--error-on-warnings]
 
   - repo: https://github.com/rvben/rumdl-pre-commit
-    rev: c3baf6bc5df5077455e9d9fc82f185a8c3b54fd7  # frozen: v0.4.4
+    rev: 41248d959194449c675ba0507e4c1d22fb8f7084  # frozen: v0.4.5
     hooks:
       - id: rumdl-check
         args: [--fix]
