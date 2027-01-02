@@ -31,7 +31,7 @@ jobs:
           args: --no-progress .
           fail: false
           format: json
-          lycheeVersion: 'v0.24.2'
+          lycheeVersion: 'v0.25.0'
           output: lychee/out.json
 
       - name: Sync the issues with the report
